@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 4h9v32H4z'/%3E%3Cpath fill='%23a43d24' d='M16 4h20a20 20 0 0 1-20 20z'/%3E%3Ccircle cx='28' cy='29' r='7'/%3E%3C/svg%3E">
+<title>Karomi Design · arquitectura, arte y diseño (muestra)</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#efeae0;--tinta:#1d1b16;--suave:#5f594d;--ladrillo:#a43d24;--t:Jost,Futura,"Century Gothic",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font:17px/1.55 system-ui,-apple-system,sans-serif}
+.hoja{max-width:1040px;margin:12px auto;border:1.5px solid var(--tinta)}
+@media(max-width:1060px){.hoja{margin:8px}}
+section,header,footer{padding:28px 22px;border-bottom:1.5px solid var(--tinta)}
+h1,h2,.marca{font-family:var(--t)}
+.marca{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700;font-size:19px}
+.marca span{font-weight:300;font-size:14px}
+h1{font-size:clamp(52px,13vw,132px);line-height:.9;font-weight:300;letter-spacing:-.02em;margin:34px 0 4px}
+h1 b{display:block;font-weight:700;color:var(--ladrillo)}
+.entrada{max-width:420px;margin-top:18px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg *{vector-effect:non-scaling-stroke}
+.l{fill:none;stroke:var(--tinta);stroke-width:1.5}
+.f{fill:none;stroke:var(--tinta);stroke-width:.7;opacity:.55}
+.g{fill:none;stroke:var(--tinta);stroke-width:4}
+.r{fill:var(--ladrillo)}
+svg text{font-family:var(--t);fill:var(--suave);font-size:13px}
+.alzado{margin-top:30px}
+h2{font-size:30px;font-weight:500;line-height:1.1;margin-bottom:6px}
+.nota{color:var(--suave);font-size:15px;margin-bottom:20px}
+.planta{display:grid;grid-template-columns:3fr 2fr;grid-auto-rows:minmax(160px,auto);border:6px solid var(--tinta);gap:6px;background:var(--tinta)}
+.planta button{position:relative;background:var(--papel);border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.planta b{font:500 22px/1.1 var(--t)}
+.planta small{font-size:14px;line-height:1.4;color:var(--suave)}
+.planta button[aria-pressed=true]{background:var(--ladrillo);color:#fff}
+.planta [aria-pressed=true] small{color:#fff}
+/* puertas: un cuarto de círculo, como en un plano */
+.planta button::before{content:"";position:absolute;top:0;right:22px;width:44px;height:44px;border-left:1.5px solid;border-bottom:1px dashed;border-radius:0 0 0 100%}
+@media(max-width:420px){.planta{grid-template-columns:1fr 1fr}.planta b{font-size:19px}}
+form{max-width:520px}
+label{display:block;font:500 16px var(--t);margin-top:18px}
+input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1.5px solid var(--tinta);border-radius:0;padding:9px 0}
+textarea{resize:vertical}
+.enviar{margin-top:26px;width:100%;font:700 18px var(--t);background:var(--tinta);color:var(--papel);border:0;padding:18px;cursor:pointer}
+.enviar:hover{background:var(--ladrillo)}
+:focus-visible{outline:3px solid var(--ladrillo);outline-offset:2px}
+footer{border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-size:14px}
+footer div{padding:14px 22px;border-right:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);margin:0 -1.5px -1.5px 0}
+footer small{display:block;color:var(--suave);font-size:12px}
+footer a{color:inherit}
+.antes{margin-top:30px}
+.capas{position:relative;--corte:50%}
+.capas .alzado{margin:0}
+.capas .obra{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--corte)) 0 0)}
+.capas::after{content:"";position:absolute;top:0;bottom:0;left:var(--corte);width:2px;background:var(--ladrillo)}
+.cielo,.sol{fill:none;stroke:none}
+.obra .cielo{fill:#bcd6e0}.obra .sol{fill:#f2b84b}
+.obra .muro{fill:#f6f2ea}.obra .muro2{fill:#c9674a}.obra .losa{fill:#4a453c}
+.obra .vidrio{fill:#2f5468;stroke:#f6f2ea;stroke-width:3}
+.obra .r{fill:#8a5a32}.obra .copa{fill:#5d7f45;stroke:#3f5a2e}
+.antes input{margin-top:12px;accent-color:var(--ladrillo);border:0;padding:0;height:34px}
+figcaption{display:flex;justify-content:space-between;font:500 14px var(--t);color:var(--suave)}
+.planta{grid-template-columns:repeat(5,1fr);grid-auto-rows:auto}
+.planta button{min-height:200px;justify-content:space-between;padding:16px 14px}
+.planta button:nth-child(1){grid-column:span 3}.planta button:nth-child(2){grid-column:span 2}
+.planta button:nth-child(3){grid-column:span 2}.planta button:nth-child(4){grid-column:span 3}
+.planta button::before{content:none}
+.planta span{display:flex;flex-direction:column;gap:6px}
+.mueble{width:110px;max-width:100%;fill:none;stroke:currentColor;stroke-width:1.3;opacity:.75}
+@media(max-width:560px){.planta button{grid-column:1/-1!important;min-height:0;flex-direction:row-reverse;align-items:center;gap:14px}.planta span{flex:1}.mueble{width:84px;flex:none}}
+footer div:last-child{grid-column:1/-1}
+.visor{position:relative;height:clamp(340px,62vw,600px)}
+.visor canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.visor canvas:active{cursor:grabbing}
+.visor .alzado{position:absolute;bottom:20px;left:0}
+.hay3d .alzado{display:none}
+.modos{position:absolute;top:0;right:0;display:flex;border:1.5px solid var(--tinta);background:var(--papel)}
+.modos button{font:500 14px var(--t);border:0;background:none;color:inherit;padding:10px 13px;cursor:pointer}
+.modos button+button{border-left:1.5px solid var(--tinta)}
+.modos button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.modos[hidden]{display:none}
+figcaption[hidden]{display:none}
+figcaption{gap:12px;text-align:center}
+.ver{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.ver.si{opacity:1;translate:0 0}
+.planta button{transition:background .25s,color .25s}
+.planta button:hover .mueble{translate:0 -4px;opacity:1}
+.mueble{transition:translate .25s,opacity .25s}
+@media(prefers-reduced-motion:reduce){.ver{opacity:1;translate:none}*{transition:none!important}}
+.marca{justify-content:flex-start;align-items:center}
+.marca .logo{width:42px;flex:none}
+.marca em{font-style:normal;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.marca i{display:block;font:300 12px var(--t);letter-spacing:.55em}
+.marca span{margin-left:auto}
+.lema{font:500 24px var(--t);margin-top:14px;border-left:6px solid var(--ladrillo);padding-left:12px}
+dl>div{display:grid;grid-template-columns:52px 1fr;column-gap:18px;align-items:center;padding:16px 0;border-top:1.5px solid var(--tinta)}
+dl svg{grid-row:span 2;width:52px}
+dt{font:500 24px var(--t)}dd{color:var(--suave);font-size:15px}
+@media(min-width:780px){dl{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}}
+</style>
+</head>
+<body>
+<div class="hoja">
+<header>
+  <p class="marca"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M4 4h9v32H4z"/><path class="r" d="M16 4h20a20 20 0 0 1-20 20z"/><circle cx="28" cy="29" r="7" fill="none" stroke="currentColor" stroke-width="3"/></svg><em>Karomi <i>Design</i></em> <span>Santa Cruz, Bolivia</span></p>
+  <div>
+  <h1>Arquitectura,<br>arte y <b>diseño.</b></h1>
+  <p class="lema">Del plano a tu casa.</p>
+  <p class="entrada">Diseño, planificación e innovación para tu casa o tu negocio.</p>
+  </div>
+  <figure class="antes">
+    <div class="visor"><svg class="alzado" viewBox="0 0 640 260" role="img" aria-label="Dibujo ilustrativo de la fachada de una casa">
+    <rect class="cielo" x="0" y="0" width="640" height="220"/><circle class="sol" cx="120" cy="40" r="22"/><path class="g" d="M0 220H640"/>
+    <path class="f" d="M0 232l12-12M24 232l12-12M48 232l12-12M72 232l12-12M568 232l12-12M592 232l12-12M616 232l12-12"/>
+    <path class="l muro" d="M90 220V96H330V220"/><path class="l losa" d="M70 96H350V80H70Z"/>
+    <path class="l muro2" d="M330 220V44H520V220"/><path class="l losa" d="M314 44H548V30H314Z"/>
+    <rect class="r" x="352" y="68" width="62" height="152"/>
+    <path class="f" d="M363 68v152M374 68v152M385 68v152M396 68v152M405 68v152"/>
+    <path class="l vidrio" d="M118 124h180v96H118zM178 124v96M238 124v96M438 68h60v54h-60zM468 68v54M438 150h60v70h-60z"/>
+    <path class="l" d="M582 220v-58"/><circle class="l copa" cx="582" cy="130" r="34"/><path class="f" d="M582 164v-52M582 140l-18-16M582 130l16-18"/>
+    <path class="f" d="M90 244v16M330 244v16M520 244v16M90 252h430M85 257l10-10M325 257l10-10M515 257l10-10"/>
+  </svg><canvas aria-label="Maqueta 3D ilustrativa de una casa. Arrastrá para girarla." role="img"></canvas>
+      <div class="modos" hidden><button type="button" data-m="dia" aria-pressed="true">Día</button><button type="button" data-m="noche" aria-pressed="false">Atardecer</button><button type="button" data-m="dentro" aria-pressed="false">Ver por dentro</button></div>
+    </div>
+    <input type="range" min="0" max="100" value="0" aria-label="Construir la casa, del plano a la obra" hidden>
+    <figcaption hidden><span>Plano</span><span>Deslizá para construir · arrastrá para girar</span><span>Obra</span></figcaption>
+  </figure>
+</header>
+
+<section class="miradas" aria-labelledby="h-mir">
+  <h2 id="h-mir">Un estudio, tres miradas</h2>
+  <p class="nota">Las tres formas del logo son las tres cosas que mira Karomi en cada obra.</p>
+  <dl>
+    <div><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M15 4h10v32H15z"/></svg><dt>Arquitectura</dt><dd>Lo que sostiene: planos y cálculo para construir con seguridad.</dd></div>
+    <div><svg viewBox="0 0 40 40" aria-hidden="true"><path class="r" d="M6 6h28a28 28 0 0 1-28 28z"/></svg><dt>Diseño</dt><dd>Lo que se vive: cómo se usa cada espacio de tu casa o negocio.</dd></div>
+    <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="5"/></svg><dt>Arte</dt><dd>Lo que se mira: materiales, texturas y color.</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="h-serv">
+  <h2 id="h-serv">¿Qué parte de tu obra necesitás?</h2>
+  <p class="nota">Tocá un ambiente del plano y lo sumamos a tu consulta.</p>
+  <div class="planta">
+    <button type="button" aria-pressed="false" data-s="Diseño arquitectónico"><svg class="mueble" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 40h64M16 40V62M64 40V62M20 40l6-24h36l-6 24M34 24h18M32 31h14"/><circle cx="92" cy="30" r="8"/></svg><span><b>Diseño arquitectónico</b><small>Viviendas y edificios, desde la idea hasta los planos.</small></span></button>
+    <button type="button" aria-pressed="false" data-s="Diseño de interiores"><svg class="mueble" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 30h74v26H10zM18 30v18h58V30M47 30v18"/><circle cx="103" cy="42" r="11"/></svg><span><b>Interiores</b><small>Materiales, texturas y acabados antes de ejecutar la obra.</small></span></button>
+    <button type="button" aria-pressed="false" data-s="Cálculo estructural"><svg class="mueble" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 14h100M8 58h100M14 8v56M58 8v56M102 8v56M14 14l44 44M58 14L14 58"/></svg><span><b>Cálculo estructural</b><small>Para construir con seguridad.</small></span></button>
+    <button type="button" aria-pressed="false" data-s="Decoración"><svg class="mueble" viewBox="0 0 120 70" aria-hidden="true"><path d="M30 46h24l-4 20H34zM42 46V22M42 34c-14 0-18-10-18-18 10 0 18 6 18 18M42 28c12 0 18-8 18-18-10 0-18 6-18 18"/><circle cx="88" cy="42" r="18"/><circle cx="88" cy="42" r="11"/></svg><span><b>Decoración</b><small>Ambientes para viviendas y negocios.</small></span></button>
+  </div>
+</section>
+
+<section id="consulta" aria-labelledby="h-cons">
+  <h2 id="h-cons">Contanos tu proyecto</h2>
+  <p class="nota">Se abre WhatsApp con el mensaje ya escrito. Vos lo revisás y lo mandás.</p>
+  <form>
+    <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+    <label>Qué necesitás<select name="servicio">
+      <option>Todavía no lo sé</option><option>Diseño arquitectónico</option><option>Diseño de interiores</option><option>Cálculo estructural</option><option>Decoración</option>
+    </select></label>
+    <label>Sobre tu casa o negocio<textarea name="detalle" rows="3" placeholder="Zona, medidas, qué querés cambiar"></textarea></label>
+    <button class="enviar">Enviar por WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  <div><small>Estudio</small>Karomi Design. Del plano a tu casa.</div>
+  <div><small>WhatsApp</small><a href="https://wa.me/59177917515">77917515</a></div>
+  <div><small>Nota</small>Página de muestra hecha por Brandwave. No es el sitio oficial. La maqueta y los dibujos son ilustrativos, no son obras del estudio. El logo y el lema son una propuesta.</div>
+</footer>
+</div>
+<script>
+const f = document.querySelector("form"), cuartos = document.querySelectorAll(".planta button");
+const marcar = s => cuartos.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+cuartos.forEach(b => b.onclick = () => { f.servicio.value = b.dataset.s; marcar(b.dataset.s); document.getElementById("consulta").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); });
+f.servicio.onchange = () => marcar(f.servicio.value);
+f.onsubmit = e => {
+  e.preventDefault();
+  const t = `Hola Karomi, soy ${f.nombre.value.trim()}. Quiero una consulta: ${f.servicio.value}.` + (f.detalle.value.trim() ? `\n${f.detalle.value.trim()}` : "");
+  location.href = "https://wa.me/59177917515?text=" + encodeURIComponent(t);
+};
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const visor = document.querySelector(".visor"), canvas = visor.querySelector("canvas");
+const barra = document.querySelector(".antes input");
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const render = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+render.setPixelRatio(Math.min(devicePixelRatio, 2));
+render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.toneMapping = THREE.ACESFilmicToneMapping;
+
+const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(26, 1, 1, 200);
+const maqueta = new THREE.Group(); escena.add(maqueta);
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, ...o });
+const M = {
+  base: mat(0xd9d2c3), pasto: mat(0x8ea366), cal: mat(0xf4efe6), ladrillo: mat(0xb65a3c), losa: mat(0x4b463d, { roughness: .6 }),
+  madera: mat(0x9a6a3f, { roughness: .6 }), listón: mat(0x7d5230), marco: mat(0x2b2823, { roughness: .4 }),
+  vidrio: mat(0x4f7f95, { roughness: .08, metalness: .65, emissive: 0xffb45e, emissiveIntensity: 0 }),
+  agua: mat(0x3fa7bd, { roughness: .12, metalness: .3 }), piso: mat(0xcdb48f), tela: mat(0x2f5468), tela2: mat(0xd9822b),
+  tronco: mat(0x8a6a4a), hoja: mat(0x4f7a3a, { flatShading: true }), hoja2: mat(0x6b9446, { flatShading: true })
+};
+function caja(padre, m, x, y, z, w, h, d) {          // x,z al centro; y es la base
+  const c = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  c.position.set(x, y + h / 2, z); c.castShadow = c.receiveShadow = true; padre.add(c); return c;
+}
+const grupo = () => { const g = new THREE.Group(); maqueta.add(g); return g; };
+
+// base de maqueta y terreno
+caja(maqueta, M.base, 0, -1.1, 0, 17, .8, 12);
+const terreno = caja(maqueta, mat(0xe7e0d1), 0, -.3, 0, 16.4, .3, 11.4);
+
+// el plano dibujado en el piso
+const puntos = [];
+const rect = (x1, z1, x2, z2) => [[x1, z1, x2, z1], [x2, z1, x2, z2], [x2, z2, x1, z2], [x1, z2, x1, z1]]
+  .forEach(([a, b, c, d]) => puntos.push(new THREE.Vector3(a, .02, b), new THREE.Vector3(c, .02, d)));
+rect(-6, -3, 0, 2.5); rect(-5.8, -2.8, -.2, 2.3); rect(0, -3.5, 4.6, 2); rect(.2, -3.3, 4.4, 1.8); rect(-6, 2.5, 0, 4.1); rect(1, 2.9, 5.6, 4.9);
+[-6, 0, 4.6].forEach(x => puntos.push(new THREE.Vector3(x, .02, -5.2), new THREE.Vector3(x, .02, 5.4)));
+[-3.5, 2.5].forEach(z => puntos.push(new THREE.Vector3(-7.6, .02, z), new THREE.Vector3(7.6, .02, z)));
+maqueta.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(puntos), new THREE.LineBasicMaterial({ color: 0x1d1b16 })));
+
+// muros (y todo lo que va pegado a ellos): crecen desde el piso
+const muros = grupo(), t = .2;
+const cuarto = (m, x1, z1, x2, z2, h) => {
+  caja(muros, m, (x1 + x2) / 2, 0, z1 + t / 2, x2 - x1, h, t); caja(muros, m, (x1 + x2) / 2, 0, z2 - t / 2, x2 - x1, h, t);
+  caja(muros, m, x1 + t / 2, 0, (z1 + z2) / 2, t, h, z2 - z1 - 2 * t); caja(muros, m, x2 - t / 2, 0, (z1 + z2) / 2, t, h, z2 - z1 - 2 * t);
+};
+cuarto(M.cal, -6, -3, 0, 2.5, 3);
+cuarto(M.ladrillo, 0, -3.5, 4.6, 2, 5.6);
+
+const detalles = grupo();
+const ventana = (x, y, z, w, h, hojas, giro = 0) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = giro; detalles.add(g);
+  caja(g, M.marco, 0, -.08, 0, w + .16, h + .16, .1);
+  for (let i = 0; i < hojas; i++) caja(g, M.vidrio, -w / 2 + (i + .5) * w / hojas, 0, .05, w / hojas - .08, h, .06);
+};
+ventana(-3, .15, 2.52, 4.6, 2.3, 4);
+ventana(3.1, 3.3, 2.02, 2, 1.5, 2);
+ventana(3.1, .15, 2.02, 2, 2.2, 2);
+ventana(4.62, 3.3, -.8, 2.6, 1.5, 3, Math.PI / 2);
+ventana(-6.02, 1, -.3, 2.4, 1.3, 2, -Math.PI / 2);
+caja(detalles, M.madera, 1.1, 0, 2.02, 1.3, 4.9, .1);
+for (let i = 0; i < 8; i++) caja(detalles, M.listón, .55 + i * .16, 0, 2.1, .07, 4.9, .08);
+
+// techos
+const techos = grupo();
+caja(techos, M.losa, -3.2, 3, -.1, 7.2, .28, 6.6); caja(techos, M.cal, -3.2, 3.28, -.1, 6.8, .1, 6.2);
+caja(techos, M.losa, 2.3, 5.6, -.55, 5.6, .3, 6.4); caja(techos, M.cal, 2.3, 5.9, -.55, 5.2, .1, 6);
+caja(techos, M.losa, -3, 2.55, 3.2, 4.8, .14, 1.4);                     // alero de la galería
+
+// interior
+const dentro = grupo();
+caja(dentro, M.piso, -3, 0, -.25, 5.6, .05, 5.1); caja(dentro, M.piso, 2.3, 0, -.75, 4.2, .05, 5.1);
+caja(dentro, M.cal, -3.4, .05, .2, 3.4, .03, 2.6);
+caja(dentro, M.tela, -3.4, .08, -1.2, 3, .5, .9); caja(dentro, M.tela, -3.4, .58, -1.55, 3, .55, .22);
+caja(dentro, M.tela2, -1.3, .08, .3, .9, .45, .9); caja(dentro, M.madera, -3.4, .08, .3, 1.5, .4, .8);
+caja(dentro, M.marco, -5.6, .08, .4, .25, 1.7, 2.4);
+caja(dentro, M.madera, 2.4, .75, -1, 2.2, .12, 1.3); caja(dentro, M.marco, 2.4, .05, -1, .2, .7, .2);
+[[1.7, -2], [3.1, -2], [1.7, 0], [3.1, 0]].forEach(([x, z]) => { caja(dentro, M.tela2, x, .05, z, .55, .45, .55); caja(dentro, M.tela2, x, .5, z + (z < -1 ? -.22 : .22), .55, .55, .1); });
+
+// jardín, galería y piscina
+const jardin = grupo();
+caja(jardin, M.madera, -3, 0, 3.3, 6, .12, 1.6);
+for (let i = 0; i < 2; i++) caja(jardin, M.marco, i ? -.8 : -5.2, .12, 3.8, .09, 2.45, .09);
+caja(jardin, M.cal, 3.3, 0, 3.9, 4.9, .1, 2.3); caja(jardin, M.agua, 3.3, .02, 3.9, 4.4, .1, 1.8);
+const palmas = [];
+const palmera = (x, z, h) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); jardin.add(g); palmas.push(g);
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(.11, .19, h, 7), M.tronco); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
+  for (let i = 0; i < 7; i++) {
+    const hoja = new THREE.Mesh(new THREE.ConeGeometry(.34, 2.1, 4), i % 2 ? M.hoja : M.hoja2);
+    hoja.scale.z = .18; hoja.position.y = -1.05; hoja.rotation.x = Math.PI;
+    const r = new THREE.Group(); r.add(hoja); r.position.y = h; r.rotation.set(0, i * Math.PI * 2 / 7, 1.95, "YZX");
+    hoja.castShadow = true; g.add(r);
+  }
+};
+palmera(-7.2, -3.6, 4.6); palmera(-6.9, 3.4, 3.2); palmera(6.8, -2.6, 5.4);
+const arbusto = (x, z, r) => { const a = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M.hoja2); a.position.set(x, r * .7, z); a.castShadow = true; jardin.add(a); };
+[[5.6, .6, .55], [6.2, 1.3, .35], [-6.8, 1, .4], [-1.2, -4.3, .6], [-.3, -4.5, .4], [7, 4.6, .45]].forEach(a => arbusto(...a));
+
+const cielo = new THREE.HemisphereLight(0xffffff, 0x8d8062, 1.5); escena.add(cielo);
+const sol = new THREE.DirectionalLight(0xfff1d8, 2.4); sol.position.set(-9, 16, 12); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0004; sol.shadow.normalBias = .03;
+Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 60 }); escena.add(sol);
+const focos = [[-3, 2, .5], [2.3, 2.5, -.5]].map(p => { const l = new THREE.PointLight(0xffb45e, 0, 12, 1.6); l.position.set(...p); maqueta.add(l); return l; });
+
+// ---------- movimiento ----------
+let meta = quieto ? 1 : 0, obra = meta, auto = !quieto, noche = 0, adentro = 0, modo = "dia", giro = -.55, vel = 0, arrastra = null, visible = true, t0 = null;
+const tramo = (v, a, b) => THREE.MathUtils.smoothstep(v, a, b);
+const paso = v => v < .001 ? .001 : v;
+const solDia = new THREE.Color(0xfff1d8), solTarde = new THREE.Color(0xff8a4c), pasto = M.pasto.color.clone(), papel = terreno.material.color.clone();
+
+function tamaño() {
+  const w = visor.clientWidth, h = visor.clientHeight; render.setSize(w, h, false);
+  camara.aspect = w / h;
+  const d = Math.max(31, 44 / camara.aspect);
+  camara.position.set(0, d * .52, d * .86); camara.lookAt(0, 1, 0); camara.updateProjectionMatrix();
+}
+new ResizeObserver(tamaño).observe(visor);
+new IntersectionObserver(e => visible = e[0].isIntersecting).observe(visor);
+
+function dibujar(s, k = quieto ? 1 : .09, mover = true) {
+  if (auto) { meta = Math.min(1, Math.max(0, s - .5) / 4.5); barra.value = meta * 100; if (meta === 1) auto = false; }
+  obra += (meta - obra) * k; noche += ((modo === "noche") - noche) * k; adentro += ((modo === "dentro") - adentro) * k;
+
+  muros.scale.y = detalles.scale.y = paso(tramo(obra, .08, .55) * (1 - .72 * adentro));
+  muros.visible = obra > .08; detalles.visible = obra > .5;
+  const techo = tramo(obra, .52, .72);
+  techos.visible = techo > .01 && adentro < .97;
+  techos.position.y = (1 - techo) * 7 + adentro * 8;
+  dentro.visible = obra > .5;
+  detalles.scale.z = 1;
+  jardin.scale.y = paso(tramo(obra, .7, 1)); jardin.visible = obra > .7;
+  terreno.material.color.lerpColors(papel, pasto, tramo(obra, .6, .95));
+
+  sol.color.lerpColors(solDia, solTarde, noche); sol.intensity = 2.4 - 1.7 * noche; cielo.intensity = 1.5 - 1.05 * noche;
+  M.vidrio.emissiveIntensity = noche * 1.1; focos.forEach(f => f.intensity = noche * 14 * tramo(obra, .6, 1));
+
+  if (mover && arrastra === null && !quieto) giro += vel + .0016;
+  vel *= .94; maqueta.rotation.y = giro;
+  if (!quieto) palmas.forEach((p, i) => p.rotation.z = Math.sin(s * 1.3 + i * 2) * .025);
+  render.render(escena, camara);
+}
+render.setAnimationLoop(ms => { if (!visible) return; t0 ??= ms; dibujar((ms - t0) / 1000); });
+
+canvas.onpointerdown = e => { arrastra = e.clientX; vel = 0; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => { if (arrastra === null) return; vel = (e.clientX - arrastra) * .006; giro += vel; arrastra = e.clientX; };
+canvas.onpointerup = canvas.onpointercancel = () => arrastra = null;
+barra.oninput = () => { auto = false; meta = barra.value / 100; };
+document.querySelector(".modos").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  modo = b.dataset.m; if (modo === "dentro") { auto = false; meta = 1; barra.value = 100; }
+  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+};
+
+visor.classList.add("hay3d");
+document.querySelectorAll(".modos,.antes input,.antes figcaption").forEach(x => x.hidden = false);
+if (quieto) barra.value = 100;
+window.maqueta = { cuadro(e) { render.setAnimationLoop(null); auto = false; meta = obra = e.obra; noche = e.noche; adentro = e.adentro; giro = e.giro;
+    modo = e.adentro > .5 ? "dentro" : e.noche > .5 ? "noche" : "dia"; barra.value = e.obra * 100;
+    document.querySelectorAll(".modos button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === modo));
+    tamaño(); dibujar(e.t, 0, false); }, fijar(v, m = "dia") { auto = false; obra = meta = v; modo = m; noche = +(m === "noche"); adentro = +(m === "dentro"); barra.value = v * 100; } };
+</script>
+<script>
+// cada sección aparece al llegar
+const ojo = new IntersectionObserver(l => l.forEach(x => x.isIntersecting && x.target.classList.add("si")), { threshold: .15 });
+document.querySelectorAll("section").forEach(x => { x.classList.add("ver"); ojo.observe(x); });
+</script>
+</body>
+</html>
